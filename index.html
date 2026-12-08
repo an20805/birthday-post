@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <meta name="description" content="A birthday postcard with a letter tucked inside.">
+  <title>The Birthday Post</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./card-content.js" defer></script>
+  <script src="./birthday.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap" id="music-bar" hidden>
+    <button type="button" class="music-button" id="music-control" aria-label="Play music" title="Play music">
+      <span class="music-disc" aria-hidden="true"></span>
+      <span class="music-action" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="gate wrap" id="name-gate" aria-labelledby="gate-title">
+      <div class="gate-copy">
+        <h1 id="gate-title">Who are <em>you?</em></h1>
+        <p class="intro">Enter your name to open the card.</p>
+        <form id="name-form" hidden>
+          <label for="recipient">Your name</label>
+          <div class="name-entry">
+            <input type="text" id="recipient" name="recipient" required autocomplete="off"
+              autocapitalize="words" spellcheck="false" aria-describedby="name-error">
+            <button type="submit" class="button">Open my card</button>
+          </div>
+          <p class="name-error" id="name-error" role="alert" hidden>That name didn’t match. Give it another try!</p>
+        </form>
+        <noscript><p>Enable JavaScript to open this card.</p></noscript>
+      </div>
+      <div class="gate-art" aria-hidden="true">
+        <span class="sparkle sparkle-one">✦</span>
+        <span class="sparkle sparkle-two">✧</span>
+        <span class="sparkle sparkle-three">✦</span>
+        <img src="./assets/birthday-envelope.webp" alt="" width="1120" height="840" fetchpriority="high">
+      </div>
+    </section>
+
+    <div id="birthday-card" hidden>
+      <section class="wrap birthday-cover" aria-labelledby="birthday-title">
+        <div class="birthday-copy">
+          <h1 id="birthday-title" tabindex="-1">Happy birthday, <em id="birthday-name"></em></h1>
+          <p class="intro" id="birthday-message"></p>
+          <a href="#letter-room" class="button">There's more</a>
+        </div>
+        <figure class="portrait-frame">
+          <div class="photo-window" data-photo="first">
+            <div class="photo-placeholder">
+              <span class="photo-emblem" aria-hidden="true"></span>
+              <span>First photo goes here</span>
+            </div>
+            <img alt="" hidden>
+          </div>
+          <figcaption id="portrait-caption" hidden></figcaption>
+        </figure>
+      </section>
+
+      <section class="letter-room" id="letter-room" aria-labelledby="letter-title">
+        <div class="wrap letter-wrap">
+          <h2 id="letter-title">A letter <em>for you!!!!!!!</em></h2>
+
+          <div class="letter-stage" id="letter-stage" data-state="sealed">
+            <article class="letter-paper" id="letter-paper" aria-labelledby="page-count" hidden>
+              <p class="page-count" id="page-count" aria-live="polite" tabindex="-1"></p>
+              <h3 id="letter-page-title" tabindex="-1" hidden></h3>
+              <div class="letter-paragraphs" id="letter-paragraphs"></div>
+              <p class="signature" id="letter-signature" hidden><mark></mark></p>
+              <div class="letter-controls" aria-label="Letter pages">
+                <button type="button" class="button button-quiet" id="previous-page">Previous page</button>
+                <button type="button" class="button" id="next-page">Next page</button>
+              </div>
+            </article>
+
+            <div class="mail-scene" id="mail-scene" aria-hidden="true">
+              <div class="mail-back"></div>
+              <div class="mail-flap"></div>
+              <div class="return-pages" id="return-pages"></div>
+              <div class="mail-pocket"></div>
+              <div class="mail-seal">✦</div>
+            </div>
+
+            <button type="button" class="button open-letter" id="open-letter" aria-controls="letter-paper">
+              Open
+            </button>
+
+            <div class="loose-postcard" id="loose-postcard" hidden>
+              <div class="flip-card" id="flip-card">
+                <div class="postcard-back" aria-hidden="true"><span>✦</span></div>
+                <figure class="postcard-front" id="surprise-photo" aria-label="Surprise photo"
+                  aria-hidden="true" tabindex="-1">
+                  <div class="photo-window" data-photo="second">
+                    <div class="photo-placeholder">
+                      <span class="photo-emblem" aria-hidden="true"></span>
+                      <span>Second photo goes here</span>
+                    </div>
+                    <img alt="" hidden>
+                  </div>
+                </figure>
+                <figure class="postcard-front postcard-reaction" id="reaction-photo"
+                  aria-describedby="reaction-caption" aria-hidden="true" tabindex="-1">
+                  <div class="photo-window" data-photo="reaction">
+                    <div class="photo-placeholder">
+                      <span class="photo-emblem" aria-hidden="true"></span>
+                      <span>Reaction photo</span>
+                    </div>
+                    <img alt="" hidden>
+                  </div>
+                </figure>
+              </div>
+              <button type="button" class="button button-quiet postcard-action flip-button" id="flip-postcard" hidden>
+                Something just dropped?? Touch to flip
+              </button>
+              <p class="postcard-caption" id="mirror-caption" hidden>Thanks for coming to IIT, I hope your reaction to Tom is not <button
+                type="button" class="caption-flip" id="flip-reaction" aria-controls="reaction-photo">this</button></p>
+              <p class="postcard-caption" id="reaction-caption" hidden>Hehehe</p>
+              <button type="button" class="button button-quiet postcard-action" id="back-to-letter"
+                aria-controls="letter-paper" hidden>
+                Back
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <audio id="background-music" src="./assets/all-i-can-say.mp3" preload="none" loop></audio>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
+</body>
+</html>
